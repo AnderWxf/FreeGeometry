@@ -218,10 +218,7 @@ class Hyperbola2AlgoAb extends Curve2Algo {
   d(u: number, r: number = 0): Vector2 {
     const a = this.dat.radius.x;
     const b = this.dat.radius.y;
-    let m = this.dat.trans.makeLocalMatrix();
-    if (r > 0) {
-      m = this.dat.trans.makeLinearMatrix();
-    }
+
     let v0 = new Vector2(a, b);
     let v1 = new Vector2(-a, b);
     let M = new Matrix2(
@@ -234,7 +231,11 @@ class Hyperbola2AlgoAb extends Curve2Algo {
 
     let ret = new Vector2(x.toNumber(), y.toNumber());
     ret.applyMatrix2(M);
-    ret.applyMatrix3(m);
+    if (r > 0) {
+      ret.applyMatrix2(this.dat.trans.makeLinearMatrix());
+    } else {
+      ret.applyMatrix3(this.dat.trans.makeLocalMatrix());
+    }
     return ret;
   }
 

@@ -79,6 +79,7 @@ import { ComReDo } from "./coms/other/ComReDo";
 import { SceneStricpSaveCom } from "./coms/scene/SceneStricpSaveCom";
 import { SceneStricpExecCom } from "./coms/scene/SceneStricpExecCom";
 import { ComReverse } from "./coms/ComReverse";
+import { CreateEquidistant2Com } from "./coms/edge/CreateEquidistant2Com";
 
 /**
  * Command executer base class.
@@ -114,6 +115,7 @@ class CommandExecuter {
     this._commands.set(CommandType.CREATE_RECTANGLE, CreateRectangle2Com);
     this._commands.set(CommandType.CREATE_NURBS_FITTING, CreateNurbs2FitCom);
     this._commands.set(CommandType.CREATE_NURBS_CONTROL, CreateNurbs2CtrlCom);
+    this._commands.set(CommandType.CREATE_EQUIDISTANT, CreateEquidistant2Com);
 
     this._commands.set(CommandType.CREATE_CIRCLE_SURFACE, CreateCircleAreaCom);
     this._commands.set(CommandType.CREATE_ELLIPSE_SURFACE, CreateEllipseAreaCom);

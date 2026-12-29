@@ -113,11 +113,10 @@ class Transform3 {
   /**
    * comput linear matrix as a 3D translation trans.
    * not include translation.
-   * @return {Matrix4} A reference to this matrix.
+   * @return {Matrix3} A reference to this matrix.
    */
   makeLinearMatrix() {
-    let ret = new Matrix4();
-    ret.makeRotationFromEuler(this.rot);
+    let ret = new Matrix3();
     let sx = this.scale.x;
     let sy = this.scale.y;
     let sz = this.scale.z;
@@ -126,18 +125,13 @@ class Transform3 {
     ret.elements[1] *= sx;
     ret.elements[2] *= sx;
 
+    ret.elements[3] *= sy;
     ret.elements[4] *= sy;
     ret.elements[5] *= sy;
-    ret.elements[6] *= sy;
 
+    ret.elements[6] *= sz;
+    ret.elements[7] *= sz;
     ret.elements[8] *= sz;
-    ret.elements[9] *= sz;
-    ret.elements[10] *= sz;
-
-    ret.elements[12] = 0;
-    ret.elements[13] = 0;
-    ret.elements[14] = 0;
-    ret.elements[15] = 0;
     return ret;
   }
 

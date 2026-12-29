@@ -95,7 +95,7 @@ class Parabola2Algo extends Curve2Algo {
           const m = this.dat.trans.makeLinearMatrix();
           const y = mul(x, f4_, 2) as BigNumber;
           const ret = new Vector2(1, y.toNumber());
-          ret.applyMatrix3(m);
+          ret.applyMatrix2(m);
           return ret;
         }
       case 2:
@@ -103,7 +103,7 @@ class Parabola2Algo extends Curve2Algo {
           // y'' = 2/4f     
           const m = this.dat.trans.makeLinearMatrix();
           const ret = new Vector2(1, f4_.toNumber() * 2);
-          ret.applyMatrix3(m);
+          ret.applyMatrix2(m);
           return ret;
         }
       default:

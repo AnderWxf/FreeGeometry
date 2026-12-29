@@ -300,6 +300,7 @@ const MenuItems = [
           { key: CommandType.CREATE_NURBS_FITTING, label: 'Nurbs拟合' + ' ' + CommandType.CREATE_NURBS_FITTING },
           { key: CommandType.CREATE_NURBS_CONTROL, label: 'Nurbs控制点' + ' ' + CommandType.CREATE_NURBS_CONTROL },
           { key: CommandType.CREATE_RECTANGLE, label: '矩形' + ' ' + CommandType.CREATE_RECTANGLE },
+          { key: CommandType.CREATE_EQUIDISTANT, label: '等距线' + ' ' + CommandType.CREATE_EQUIDISTANT },
         ]
       },
       {

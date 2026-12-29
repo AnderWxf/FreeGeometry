@@ -103,18 +103,17 @@ class Transform2 {
   /**
    * comput linear matrix as a 2D translation trans.
    * not include translation.
-   * @return {Matrix3} A reference to this matrix.
+   * @return {Matrix2} A reference to this matrix.
    */
   makeLinearMatrix() {
-    let ret = new Matrix3();
+    let ret = new Matrix2();
     const c = Math.cos(this.rot);
     const s = Math.sin(this.rot);
     const sx = this.scale.x;
     const sy = this.scale.y;
     ret.set(
-      c * sx, -s * sy, 0,
-      s * sx, c * sy, 0,
-      0, 0, 0
+      c * sx, -s * sy,
+      s * sx, c * sy,
     );
     return ret;
   }

@@ -11,8 +11,8 @@ class Equidistant2Data extends Curve2Data {
    *
    * @type {number}
    */
-  private readonly type = GeomType.DATA_TYPE_CURVE2_Equidistant2;
-  private readonly typename = GeomType[GeomType.DATA_TYPE_CURVE2_Equidistant2];
+  private readonly type = GeomType.DATA_TYPE_CURVE2_EQUIDISTANT2;
+  private readonly typename = GeomType[GeomType.DATA_TYPE_CURVE2_EQUIDISTANT2];
 
   /**
    * The c curve of this Equidistant2Data.
@@ -23,6 +23,7 @@ class Equidistant2Data extends Curve2Data {
 
   /**
    * The d value of this Equidistant2Data.
+   * It is distance on normal.
    *
    * @type {number}
    */

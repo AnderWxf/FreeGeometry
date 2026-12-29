@@ -25,6 +25,8 @@ import { Hyperbola2Algo } from "../base/curve2/Hyperbola2Algo";
 import { NURBSCurve } from 'three/examples/jsm/curves/NURBSCurve';
 import { Hyperbola3Data } from "../../data/base/curve3/Hyperbola3Data";
 import { Hyperbola3Algo } from "../base/curve3/Hyperbola3Algo";
+import { Equidistant2Data } from "../../data/base/curve2/Equidistant2Data";
+import { Equidistant2Algo } from "../base/curve2/Equidistant2Algo";
 // import { Hyperbola2AlgoAb } from "../base/curve2/Hyperbola2AlgoAb";
 
 /**
@@ -271,6 +273,9 @@ class CurveBuilder {
     }
     else if (dat instanceof Parabola2Data) {
       return new Parabola2Algo(dat);
+    }
+    else if (dat instanceof Equidistant2Data) {
+      return new Equidistant2Algo(dat);
     }
     debugger;
     return null;

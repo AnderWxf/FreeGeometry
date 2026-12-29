@@ -81,7 +81,7 @@ enum GeomType {
   DATA_TYPE_CURVE2_LINE2 = 2 + 255,
   DATA_TYPE_CURVE2_NURBS2 = 3 + 255,
   DATA_TYPE_CURVE2_PARABOLA2 = 4 + 255,
-  DATA_TYPE_CURVE2_Equidistant2 = 5 + 255,
+  DATA_TYPE_CURVE2_EQUIDISTANT2 = 5 + 255,
 
   // 三维曲线数据类型
   DATA_TYPE_CURVE3_ARC3 = 10 + 255,
@@ -142,6 +142,7 @@ enum CommandType {
   CREATE_NURBS_FITTING = 'N',         // Nurbs fitting
   CREATE_NURBS_CONTROL = 'NC',        // Nurbs control
   CREATE_RECTANGLE = 'RC',            // REC：矩形
+  CREATE_EQUIDISTANT = 'EQ',          // 等距线
 
   // 二维平面类型
   CREATE_CIRCLE_SURFACE = 'CI',       // 圆面

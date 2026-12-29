@@ -379,7 +379,7 @@ class Hyperbola2Algo extends Curve2Algo {
           const x = mul(a, secu, tanu) as BigNumber;
           const y = mul(b, secu, secu) as BigNumber;
           let ret = new Vector2(x.toNumber(), y.toNumber());
-          ret.applyMatrix3(m);
+          ret.applyMatrix2(m);
           return ret;
         }
       case 2:
@@ -390,7 +390,7 @@ class Hyperbola2Algo extends Curve2Algo {
           const x = add(mul(secu, tanu, tanu), mul(secu, secu, secu)) as BigNumber;
           const y = mul(b, secu, secu, tanu, 2) as BigNumber;
           let ret = new Vector2(x.toNumber(), y.toNumber());
-          ret.applyMatrix3(m);
+          ret.applyMatrix2(m);
           return ret;
         }
       case 3:
@@ -401,7 +401,7 @@ class Hyperbola2Algo extends Curve2Algo {
           let x = add(mul(a, secu, tanu, tanu, tanu), mul(a, tanu, secu, secu, secu, 2), mul(a, secu, secu, secu, tanu, 3)) as BigNumber;
           let y = add(mul(b, secu, secu, tanu, tanu, 4), mul(b, secu, secu, secu, secu, 2)) as BigNumber;
           let ret = new Vector2(x.toNumber(), y.toNumber());
-          ret.applyMatrix3(m);
+          ret.applyMatrix2(m);
           return ret;
         }
       default:

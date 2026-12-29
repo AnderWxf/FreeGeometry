@@ -20,6 +20,7 @@ import { Nurbs2Algo } from '../../base/curve2/Nurbs2Algo';
 import { Bin, Binary, Close, Newton } from './Iteration';
 import { MathUtils } from '../../../../math/MathUtils';
 import { Brep2Builder } from '../../builder/Brep2Builder';
+import { Equidistant2Data } from '../../../data/base/curve2/Equidistant2Data';
 // import * as SVD from "svd-js";
 
 
@@ -1214,6 +1215,10 @@ class Curve2Inter {
       else if (c1 instanceof Nurbs2Data) {
         inters.push(...Curve2Inter.LineXNurbs(c0, c1, tol0, tol1));
       }
+      else if (c1 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c0, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.CurveXCurve(c0, c1, segment, tol0, tol1));
+      }
     }
     else if (c1 instanceof Line2Data) {
       if (c0 instanceof Arc2Data) {
@@ -1228,8 +1233,11 @@ class Curve2Inter {
       else if (c0 instanceof Nurbs2Data) {
         inters.push(...Curve2Inter.SwapU(Curve2Inter.LineXNurbs(c1, c0, tol0, tol1)));
       }
+      else if (c0 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c1, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.SwapU(Curve2Inter.CurveXCurve(c1, c0, segment, tol0, tol1)));
+      }
     }
-
     else if (c0 instanceof Arc2Data || c0 instanceof Hyperbola2Data || c0 instanceof Parabola2Data) {
       if (c1 instanceof Arc2Data || c1 instanceof Hyperbola2Data || c1 instanceof Parabola2Data) {
         inters.push(...Curve2Inter.QuadraticXQuadratic(c0, c1, tol0, tol1, 4));
@@ -1241,6 +1249,10 @@ class Curve2Inter {
           inters.push(...Curve2Inter.QuadraticXNurbs(c0, c1, tol0, tol1));
         }
       }
+      else if (c1 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c0, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.CurveXCurve(c0, c1, segment, tol0, tol1));
+      }
     }
     else if (c1 instanceof Arc2Data || c1 instanceof Hyperbola2Data || c1 instanceof Parabola2Data) {
       if (c0 instanceof Nurbs2Data) {
@@ -1250,9 +1262,29 @@ class Curve2Inter {
           inters.push(...Curve2Inter.SwapU(Curve2Inter.QuadraticXNurbs(c1, c0, tol0, tol1)));
         }
       }
+      else if (c0 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c1, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.SwapU(Curve2Inter.CurveXCurve(c1, c0, segment, tol0, tol1)));
+      }
     }
-    else if (c0 instanceof Nurbs2Data && c1 instanceof Nurbs2Data) {
-      inters.push(...Curve2Inter.NurbsXNurbs(c0, c1, tol0, tol1));
+    else if (c0 instanceof Nurbs2Data) {
+      if (c1 instanceof Nurbs2Data) {
+        inters.push(...Curve2Inter.NurbsXNurbs(c0, c1, tol0, tol1));
+      }
+      else if (c1 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c0, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.CurveXCurve(c0, c1, segment, tol0, tol1));
+      }
+    }
+    else if (c1 instanceof Nurbs2Data) {
+      if (c0 instanceof Equidistant2Data) {
+        let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c1, new Vector2(0, 1), 1, 512), 64, 512));
+        inters.push(...Curve2Inter.SwapU(Curve2Inter.CurveXCurve(c1, c0, segment, tol0, tol1)));
+      }
+    }
+    else if (c0 instanceof Equidistant2Data) { 
+      let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c0, new Vector2(0, 1), 1, 512), 64, 512));
+      inters.push(...Curve2Inter.CurveXCurve(c0, c1, segment, tol0, tol1));
     }
     return inters;
   }

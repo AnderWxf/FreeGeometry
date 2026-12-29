@@ -111,7 +111,7 @@ class Curve2Algo {
    */
   n(u: number): Vector2 {
     let t = this.t(u);
-    let n = t.rotateAround(new Vector2, PI_2);
+    let n = new Vector2(-t.y, t.x);
     return n;
   }
 
