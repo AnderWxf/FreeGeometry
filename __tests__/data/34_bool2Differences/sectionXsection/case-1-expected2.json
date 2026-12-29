@@ -8,20 +8,20 @@
       "assistPoints": [],
       "color": 255,
       "original": {
-        "uuid": "510d60d6-43c5-4323-905f-e9dba56f9c84",
+        "uuid": "0ac214fe-c278-405c-8bca-958060ab9279",
         "type": 299,
         "typename": "DATA_TYPE_BREP2_FACE2",
         "curves": [
           {
-            "uuid": "bbd75cb0-8ad9-41a2-b7bf-1c3a45b6d624",
+            "uuid": "855ee95f-b50c-45a6-b270-a1e6272f9302",
             "trans": {
               "type": 252,
               "typename": "DATA_TYPE_TRANSFORM2",
               "pos": {
                 "type": -1,
                 "typename": "MATH_VECTOR2",
-                "x": -2.2395833333333344,
-                "y": 6.328125000000003
+                "x": 0.7056451612902954,
+                "y": 0.8400537634408236
               },
               "rot": 0,
               "scale": {
@@ -32,25 +32,68 @@
               },
               "parent": null
             },
-            "type": 255,
-            "typename": "DATA_TYPE_CURVE2_ARC2",
-            "radius": {
-              "type": -1,
-              "typename": "MATH_VECTOR2",
-              "x": 7.873546217221457,
-              "y": 7.873546217221457
-            }
+            "type": 258,
+            "typename": "DATA_TYPE_CURVE2_NURBS2",
+            "controls": [
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -24.492945228625675,
+                "y": 7.5975933409930025,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -20.61353808146698,
+                "y": 10.921874304556262,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -10.1145064183604,
+                "y": 9.949489957780223,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -3.8460775488836076,
+                "y": -0.8048279827712291,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -10.493876611418047,
+                "y": -4.825656077348066,
+                "z": 1
+              }
+            ],
+            "knots": [
+              0,
+              0,
+              0,
+              0,
+              0.47154692051775815,
+              1,
+              1,
+              1,
+              1
+            ],
+            "degree": 3
           },
           {
-            "uuid": "42b43b1d-0917-45e2-833f-9f296e1eebf7",
+            "uuid": "c4a68788-35eb-4854-ba04-bc8b379539ce",
             "trans": {
               "type": 252,
               "typename": "DATA_TYPE_TRANSFORM2",
               "pos": {
                 "type": -1,
                 "typename": "MATH_VECTOR2",
-                "x": -12.708333333333336,
-                "y": 3.0989583333333353
+                "x": 0.7056451612902954,
+                "y": 0.8400537634408236
               },
               "rot": 0,
               "scale": {
@@ -61,53 +104,192 @@
               },
               "parent": null
             },
-            "type": 255,
-            "typename": "DATA_TYPE_CURVE2_ARC2",
-            "radius": {
-              "type": -1,
-              "typename": "MATH_VECTOR2",
-              "x": 6.209941066995371,
-              "y": 6.209941066995371
-            }
+            "type": 258,
+            "typename": "DATA_TYPE_CURVE2_NURBS2",
+            "controls": [
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -21.744843462246774,
+                "y": 0.59087246777164,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -22.944428664319126,
+                "y": 1.7329431728114941,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -23.321158360466747,
+                "y": 4.321864907160022,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -25.49259000150428,
+                "y": 6.399478686376804,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -24.492886740331485,
+                "y": 7.597663443830566,
+                "z": 1
+              }
+            ],
+            "knots": [
+              0,
+              0,
+              0,
+              0,
+              0.5780347264825733,
+              1,
+              1,
+              1,
+              1
+            ],
+            "degree": 3
+          },
+          {
+            "uuid": "40fbd35f-cb97-43af-baa1-39b2e968c8bb",
+            "trans": {
+              "type": 252,
+              "typename": "DATA_TYPE_TRANSFORM2",
+              "pos": {
+                "type": -1,
+                "typename": "MATH_VECTOR2",
+                "x": 0.7056451612902954,
+                "y": 0.8400537634408236
+              },
+              "rot": 0,
+              "scale": {
+                "type": -1,
+                "typename": "MATH_VECTOR2",
+                "x": 1,
+                "y": 1
+              },
+              "parent": null
+            },
+            "type": 258,
+            "typename": "DATA_TYPE_CURVE2_NURBS2",
+            "controls": [
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -10.493876611418047,
+                "y": -4.825656077348066,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -13.810426933934057,
+                "y": -4.222072937603096,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -11.178789267173647,
+                "y": 1.6498096246858491,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -18.98851368133345,
+                "y": 1.982532453387218,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -18.348066077769776,
+                "y": -3.3802250786690013,
+                "z": 1
+              },
+              {
+                "type": -2,
+                "typename": "MATH_VECTOR4",
+                "x": -21.744843462246777,
+                "y": 0.5908724677716402,
+                "z": 1
+              }
+            ],
+            "knots": [
+              0,
+              0,
+              0,
+              0,
+              0.45229034906263843,
+              0.6171705413583115,
+              1,
+              1,
+              1,
+              1
+            ],
+            "degree": 3
           }
         ],
         "vertices": [
           {
-            "uuid": "47468730-01fc-4fd8-8b60-990bff8011f8",
+            "uuid": "f95efc90-b6d1-45d6-9129-22b13298a80d",
             "type": 295,
             "typename": "DATA_TYPE_BREP2_VERTICE2",
             "p": {
-              "uuid": "6b94ab51-c5b9-46f2-bf66-8b464ebb253d",
+              "uuid": "f3754dfc-213f-46eb-9b98-10bbe41fd431",
               "type": 254,
               "typename": "DATA_TYPE_POINT2",
               "pos": {
                 "type": -1,
                 "typename": "MATH_VECTOR2",
-                "x": -7.206593197710728,
-                "y": 0.21898896927520095
+                "x": -24.492945228625675,
+                "y": 7.5975933409930025
               }
             }
           },
           {
-            "uuid": "a42bdf43-5ff2-49cb-bb15-424d5afa4bb3",
+            "uuid": "4358b09b-2a77-43ea-9b19-45ea8e360593",
             "type": 295,
             "typename": "DATA_TYPE_BREP2_VERTICE2",
             "p": {
-              "uuid": "b70cd929-4030-49da-82df-35c73ab60e58",
+              "uuid": "8161c35b-9bdf-420d-992f-7f4ab27e0d61",
               "type": 254,
               "typename": "DATA_TYPE_POINT2",
               "pos": {
                 "type": -1,
                 "typename": "MATH_VECTOR2",
-                "x": -9.784912433665479,
-                "y": 8.577733588711205
+                "x": -10.493876611418047,
+                "y": -4.825656077348066
+              }
+            }
+          },
+          {
+            "uuid": "68314e9c-47f8-430f-8ec7-fb99bd851dec",
+            "type": 295,
+            "typename": "DATA_TYPE_BREP2_VERTICE2",
+            "p": {
+              "uuid": "8d15174b-c1c5-4455-8fcf-43bf527e9501",
+              "type": 254,
+              "typename": "DATA_TYPE_POINT2",
+              "pos": {
+                "type": -1,
+                "typename": "MATH_VECTOR2",
+                "x": -21.744843462246777,
+                "y": 0.5908724677716402
               }
             }
           }
         ],
         "edges": [
           {
-            "uuid": "9e6c563e-fe2f-4924-b0ac-dc27933db7fa",
+            "uuid": "4c076417-3762-4075-95a7-4e8e436b8a60",
             "type": 296,
             "typename": "DATA_TYPE_BREP2_EDGE2",
             "v0i": 0,
@@ -116,42 +298,63 @@
             "u": {
               "type": -1,
               "typename": "MATH_VECTOR2",
-              "x": 4.0297435053816795,
-              "y": 9.135023084493945
+              "x": 0,
+              "y": 1
             }
           },
           {
-            "uuid": "c174035c-afa3-49b9-a3da-31de7b000f1a",
+            "uuid": "0f326958-515e-4abc-951f-1c4e2f0ded61",
             "type": 296,
             "typename": "DATA_TYPE_BREP2_EDGE2",
-            "v0i": 0,
-            "v1i": 1,
+            "v0i": 2,
+            "v1i": 0,
             "curvei": 1,
             "u": {
               "type": -1,
               "typename": "MATH_VECTOR2",
-              "x": 5.800942259888525,
-              "y": 7.363824329957322
+              "x": 0,
+              "y": 1
+            }
+          },
+          {
+            "uuid": "a9950168-81f3-4e90-aa92-976f8f644753",
+            "type": 296,
+            "typename": "DATA_TYPE_BREP2_EDGE2",
+            "v0i": 1,
+            "v1i": 2,
+            "curvei": 2,
+            "u": {
+              "type": -1,
+              "typename": "MATH_VECTOR2",
+              "x": 0,
+              "y": 1
             }
           }
         ],
         "border": {
-          "uuid": "a7490c6e-f9aa-4fb8-898c-eece1e58d317",
+          "uuid": "dea3858e-2581-46d5-816c-2bba1de29dac",
           "type": 298,
           "typename": "DATA_TYPE_BREP2_LOOP2",
           "coedges": [
             {
-              "uuid": "1562f3d0-46f3-4787-89a6-ad9b585f6c6f",
+              "uuid": "61fdea49-a415-4761-b620-bb5b78752d41",
               "type": 297,
               "typename": "DATA_TYPE_BREP2_COEDGE2",
               "ei": 0,
-              "isForward": true
+              "isForward": false
             },
             {
-              "uuid": "88216f19-1044-4b72-9dba-1f3946c484ac",
+              "uuid": "f7977df5-b3ab-44b8-90e6-12b8061f3d5d",
               "type": 297,
               "typename": "DATA_TYPE_BREP2_COEDGE2",
               "ei": 1,
+              "isForward": false
+            },
+            {
+              "uuid": "8cc2be56-0c96-4ada-9104-fc79965ea35e",
+              "type": 297,
+              "typename": "DATA_TYPE_BREP2_COEDGE2",
+              "ei": 2,
               "isForward": false
             }
           ]

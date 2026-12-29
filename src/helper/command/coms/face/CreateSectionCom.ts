@@ -92,12 +92,13 @@ class CreateSectionCom extends CreateFaceCom {
       n0 = edges.length;
       userData.color = THREE.Color.NAMES.blue;
       let faces = Brep2Builder.BuildFacesByEdges(edges, 1e-4, 1e-10);
+      if (faces.length == 0) { this.cancel(); }
       if (n1 > 0) {
         for (let i = 0; i < n1; i++) {
           faces[i].uuid = paras[3 + n0 + i];
         }
       }
-      
+
       faces.forEach(face => {
         let algo = new Face2Algo(face);
         if (!algo.isPositive()) {
