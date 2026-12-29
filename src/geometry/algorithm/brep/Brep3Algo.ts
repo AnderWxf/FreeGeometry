@@ -291,6 +291,9 @@ class Coedge3Algo {
   t(u: number): Vector3 {
     return this._c.isPositive() ? this._curve.t(u) : this._curve.t(u).negate();
   }
+  n(u: number): Vector3 {
+    return this._c.isPositive() ? this._curve.n(u) : this._curve.n(u).negate();
+  }
   d(u: number): Vector3 {
     return this._c.isPositive() ? this._curve.d(u) : this._curve.d(u).negate();
   }

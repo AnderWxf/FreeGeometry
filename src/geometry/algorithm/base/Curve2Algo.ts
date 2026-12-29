@@ -1,4 +1,5 @@
 import { Matrix2, Vector2 } from "../../../math/Math";
+import { PI_2 } from "../../../math/MathUtils";
 import { Curve2Data } from "../../data/base/Curve2Data";
 
 /**
@@ -103,13 +104,15 @@ class Curve2Algo {
 
 
   /**
-   * the N(normal) function return 2-order derivative vector at u parameter.
+   * the N(normal) function return t vector rotation π/2 at u parameter.
    *
    * @param {number} [u ∈ [0,a]] - the u parameter of curve.
    * @retun {Vector2}
    */
   n(u: number): Vector2 {
-    return this.d(u, 2);
+    let t = this.t(u);
+    let n = t.rotateAround(new Vector2, PI_2);
+    return n;
   }
 
   /**

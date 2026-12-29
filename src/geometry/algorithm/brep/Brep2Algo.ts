@@ -321,6 +321,9 @@ class Coedge2Algo {
   t(u: number): Vector2 {
     return this._c.isPositive() ? this._curve.t(u) : this._curve.t(u).negate();
   }
+  n(u: number): Vector2 {
+    return this._c.isPositive() ? this._curve.n(u) : this._curve.n(u).negate();
+  }
   d(u: number): Vector2 {
     return this._c.isPositive() ? this._curve.d(u) : this._curve.d(u).negate();
   }
@@ -509,7 +512,7 @@ class Loop2Algo {
     let index = Math.floor(0.5 * this._coedges.length);
     let algo = this._coedges[index];
     let u = algo.u.x + (algo.u.y - algo.u.x) * 0.5;
-    let d = algo.p(u).normalize().multiplyScalar(0.01);
+    let d = algo.n(u).multiplyScalar(0.01);
     let p = algo.p(u).add(d);
     return p;
   }

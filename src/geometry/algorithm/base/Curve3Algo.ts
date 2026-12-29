@@ -94,6 +94,7 @@ class Curve3Algo {
 
   /**
    * the N(normal) function return 2-order derivative vector at u parameter.
+   * 这里有待商榷
    *
    * @param {number} [u ∈ [0,a]] - the u parameter of curve.
    * @retun {Vector2}
