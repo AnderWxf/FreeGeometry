@@ -496,9 +496,9 @@ class Loop2Algo {
    * get a random point on the border of the loop.
    */
   getRandomBorderPoint(): Vector2 {
-    let random = Math.floor(Math.random() * this._coedges.length);
+    let random = Math.floor(0.5 * this._coedges.length);
     let u = this._coedges[random].u;
-    let t = u.x + (u.y - u.x) * Math.random();
+    let t = u.x + (u.y - u.x) * 0.5;
     return this._coedges[random].p(t);
   }
 
@@ -506,9 +506,9 @@ class Loop2Algo {
    * get a random point inside the loop.
    */
   getRandomInsidePoint(): Vector2 {
-    let index = Math.floor(Math.random() * this._coedges.length);
+    let index = Math.floor(0.5 * this._coedges.length);
     let algo = this._coedges[index];
-    let u = algo.u.x + (algo.u.y - algo.u.x) * Math.random();
+    let u = algo.u.x + (algo.u.y - algo.u.x) * 0.5;
     let d = algo.p(u).normalize().multiplyScalar(0.01);
     let p = algo.p(u).add(d);
     return p;
@@ -923,7 +923,7 @@ class Face2Algos {
    */
   getInnerPoint(): Vector2 {
     let algos = this._fas;
-    return algos[Math.floor(Math.random() * algos.length)].getInnerPoint();
+    return algos[Math.floor(0.5 * algos.length)].getInnerPoint();
   }
 
   /** 
@@ -932,7 +932,7 @@ class Face2Algos {
    */
   getRandomBorderPoint(): Vector2 {
     let algos = this._fas;
-    return algos[Math.floor(Math.random() * algos.length)].getRandomBorderPoint();
+    return algos[Math.floor(0.5 * algos.length)].getRandomBorderPoint();
   }
 
   /**

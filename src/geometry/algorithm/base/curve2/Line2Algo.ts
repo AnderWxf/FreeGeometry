@@ -1,5 +1,4 @@
 import { Matrix3, Vector2 } from "../../../../math/Math";
-import * as MATHJS from 'mathjs';
 import { Line2Data } from "../../../data/base/curve2/Line2Data";
 import { Curve2Algo } from "../Curve2Algo";
 import type { BigNumber } from "mathjs";
@@ -72,9 +71,9 @@ class Line2Algo extends Curve2Algo {
    * @retun {number}
    */
   u(point: Vector2): number {
-    let v0 = point.clone().sub(this.dat.trans.pos);
-    let u = v0.length() * (v0.dot(new Vector2(Math.cos(this.dat.trans.rot), Math.sin(this.dat.trans.rot))) > 0 ? 1 : -1);
-    return u
+    let v = point.clone();
+    v.applyMatrix3(this.dat.trans.makeLocalMatrix().invert());
+    return v.x;
   }
 
   /**

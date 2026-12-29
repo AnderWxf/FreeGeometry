@@ -104,7 +104,7 @@ function CreateAssistPoint2(a: AssisPoint2, isAssist: boolean = true): THREE.Mes
   mesh.userData.color = a.c;
   mesh.userData.original = new Point2Data(a.p);
   mesh.userData.detail = 1;
-  mesh.visible = !isAssist;
+  mesh.visible = isAssist ? Global.isShowAssists : !isAssist;
   return mesh;
 }
 

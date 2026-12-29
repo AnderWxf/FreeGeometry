@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { Edge2, Face2, Loop2 } from '../geometry/data/brep/Brep2';
 import type { Edge3, Face3 } from '../geometry/data/brep/Brep3';
 import { CurveBuilder } from '../geometry/algorithm/builder/CurveBuilder';
-import { MathUtils, PI_2 } from '..//math/MathUtils';
+import { MathUtils, PI, PI_2, PI_6 } from '..//math/MathUtils';
 import { Brep2Builder } from '../geometry/algorithm/builder/Brep2Builder';
 import { Line2Data } from '../geometry/data/base/curve2/Line2Data';
 import { Line3Data } from '../geometry/data/base/curve3/Line3Data';
@@ -53,71 +53,130 @@ class BrepMeshBuilder {
    */
   private static BuildCurveVertices(algor: Curve2Algo, ur: Vector2, segment: number, vertices: Array<number>, isLink: boolean = true, isLineSegments: boolean = true): void {
     let step = (ur.y - ur.x) / segment;
-    let m = Math.floor(segment / 2);
-    if (!isLink || isLineSegments) {
+    if (isLink || isLineSegments) {
       segment = segment - 1;
     }
+    // buffer is line segments.
     if (isLineSegments) {
       for (let u = ur.x, i = 0; i <= segment; u += step, i++) {
         let p = algor.p(u);
         vertices.push(p.x);
         vertices.push(p.y);
         vertices.push(0);
-        let np = algor.p(u + step);
+        let nu = u + step;
+        let np = algor.p(nu);
         vertices.push(np.x);
         vertices.push(np.y);
         vertices.push(0);
+        if (!Global.isShowCoedgeDirection) continue;
+        if (i != segment) continue;
+        if (step > 0) {
+          let nt = algor.t(nu);
+          let l = -0.2;
+          nt.multiplyScalar(l);
+          let arrowl = nt.clone();
+          arrowl.rotateAround(new Vector2, -PI_6);
+          let arrowr = nt.clone();
+          arrowr.rotateAround(new Vector2, +PI_6);
 
-        if (i == m && Global.isShowCoedgeDirection) {
-          let ub = u - (Math.abs(step) > 0.1 ? step / Math.abs(step) * 0.1 : step);
-          let lb = algor.p(ub);
-          let l = lb.distanceTo(p);
-          l = l > 0.1 ? 0.1 : l;
-          let lt = algor.t(ub);
-          lt.normalize().multiplyScalar(l);
-          lt.rotateAround(new Vector2, PI_2);
-
-          vertices.push(p.x);
-          vertices.push(p.y);
+          vertices.push(np.x);
+          vertices.push(np.y);
           vertices.push(0);
-          vertices.push(lb.x + lt.x);
-          vertices.push(lb.y + lt.y);
-          vertices.push(0);
-
-          lt.multiplyScalar(-1);
-          vertices.push(p.x);
-          vertices.push(p.y);
-          vertices.push(0);
-          vertices.push(lb.x + lt.x);
-          vertices.push(lb.y + lt.y);
+          vertices.push(np.x + arrowl.x);
+          vertices.push(np.y + arrowl.y);
           vertices.push(0);
 
+          vertices.push(np.x);
+          vertices.push(np.y);
+          vertices.push(0);
+          vertices.push(np.x + arrowr.x);
+          vertices.push(np.y + arrowr.y);
+          vertices.push(0);
+        }
+        if (step < 0) {
+          let nt = algor.t(u);
+          let l = 0.2;
+          nt.multiplyScalar(l);
+          let arrowl = nt.clone();
+          arrowl.rotateAround(new Vector2, -PI_6);
+          let arrowr = nt.clone();
+          arrowr.rotateAround(new Vector2, +PI_6);
 
+          vertices.push(np.x);
+          vertices.push(np.y);
+          vertices.push(0);
+          vertices.push(np.x + arrowl.x);
+          vertices.push(np.y + arrowl.y);
+          vertices.push(0);
+
+          vertices.push(np.x);
+          vertices.push(np.y);
+          vertices.push(0);
+          vertices.push(np.x + arrowr.x);
+          vertices.push(np.y + arrowr.y);
+          vertices.push(0);
         }
       }
-    } else {
+    }
+    // buffer is line.
+    else {
       for (let u = ur.x, i = 0; i <= segment; u += step, i++) {
         let p = algor.p(u);
+        let nu = u + step;
         vertices.push(p.x);
         vertices.push(p.y);
         vertices.push(0);
-        if (i == m && Global.isShowCoedgeDirection) {
-          let ub = u - (Math.abs(step) > 0.1 ? step / Math.abs(step) * 0.1 : step);
-          let lb = algor.p(ub);
-          let l = lb.distanceTo(p);
-          l = l > 0.1 ? 0.1 : l;
-          let lt = algor.t(ub);
-          lt.normalize().multiplyScalar(l);
-          lt.rotateAround(new Vector2, PI_2);
-          vertices.push(lb.x + lt.x);
-          vertices.push(lb.y + lt.y);
+        if (!Global.isShowCoedgeDirection) continue;
+        if (i != segment) continue;
+        let np = algor.p(u + step);
+        if (step > 0) {
+          let nt = algor.t(nu);
+          let l = -0.2;
+          nt.multiplyScalar(l);
+          let arrowl = nt.clone();
+          arrowl.rotateAround(new Vector2, -PI_6);
+          let arrowr = nt.clone();
+          arrowr.rotateAround(new Vector2, +PI_6);
+
+          vertices.push(np.x);
+          vertices.push(np.y);
           vertices.push(0);
-          lt.multiplyScalar(-1);
-          vertices.push(lb.x + lt.x);
-          vertices.push(lb.y + lt.y);
+
+          vertices.push(np.x + arrowl.x);
+          vertices.push(np.y + arrowl.y);
           vertices.push(0);
-          vertices.push(p.x);
-          vertices.push(p.y);
+
+          vertices.push(np.x);
+          vertices.push(np.y);
+          vertices.push(0);
+
+          vertices.push(np.x + arrowr.x);
+          vertices.push(np.y + arrowr.y);
+          vertices.push(0);
+        }
+        if (step < 0) {
+          let nt = algor.t(u);
+          let l = 0.2;
+          nt.multiplyScalar(l);
+          let arrowl = nt.clone();
+          arrowl.rotateAround(new Vector2, -PI_6);
+          let arrowr = nt.clone();
+          arrowr.rotateAround(new Vector2, +PI_6);
+
+          vertices.push(np.x + arrowl.x);
+          vertices.push(np.y + arrowl.y);
+          vertices.push(0);
+
+          vertices.push(np.x);
+          vertices.push(np.y);
+          vertices.push(0);
+
+          vertices.push(np.x + arrowr.x);
+          vertices.push(np.y + arrowr.y);
+          vertices.push(0);
+
+          vertices.push(np.x);
+          vertices.push(np.y);
           vertices.push(0);
         }
       }
@@ -142,7 +201,7 @@ class BrepMeshBuilder {
       let edgeSegment = segment;
       if (edgeSegment == undefined) {
         if (curve instanceof Line2Data) {
-          edgeSegment = Global.isShowCoedgeDirection ? 2 : 1;
+          edgeSegment = Global.isShowCoedgeDirection ? 1 : 1;
         } else {
           edgeSegment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(curve, edge.u, 1, 512), 64, 512));
         }
@@ -194,12 +253,12 @@ class BrepMeshBuilder {
 
 
   /**
- * build edge2 mesh WireframeGeometry.
- *
- * @param {Edge2} [edge] - The edge2 object.
- * @param {number} [color] - The color of edge2 object.
- * @param {number} [segment] - The segment of edge2 object.
- */
+   * build edge2 mesh WireframeGeometry.
+   *
+   * @param {Edge2} [edge] - The edge2 object.
+   * @param {number} [color] - The color of edge2 object.
+   * @param {number} [segment] - The segment of edge2 object.
+   */
   static BuildDigraph2Mesh(g: Digraph2Algo, color: number, segment?: number, mesh: THREE.LineSegments = null): THREE.LineSegments {
     let vertices = new Array<number>;
     let edges = g.coedges;
@@ -207,7 +266,7 @@ class BrepMeshBuilder {
       let edge = edges[i];
       if (segment == undefined) {
         if (edge.curve.dat instanceof Line2Data) {
-          segment = Global.isShowCoedgeDirection ? 2 : 1;
+          segment = Global.isShowCoedgeDirection ? 1 : 1;
         } else {
           segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(edge.curve.dat, edge.u, 1, 512), 64, 512));
         }
@@ -246,7 +305,7 @@ class BrepMeshBuilder {
       let edge = edges[i];
       if (segment == undefined) {
         if (edge.curve instanceof Line2Data) {
-          segment = Global.isShowCoedgeDirection ? 2 : 1;
+          segment = Global.isShowCoedgeDirection ? 1 : 1;
         } else {
           segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(edge.curve, edge.u, 1, 512), 64, 512));
         }
@@ -266,7 +325,7 @@ class BrepMeshBuilder {
       let buff = new THREE.BufferGeometry();
       buff.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
       const materialline = new THREE.MeshBasicMaterial({ color: color });
-      let ret = new THREE.Line(buff, materialline);
+      let ret = new THREE.LineSegments(buff, materialline);
       ret.frustumCulled = false;
       return ret;
     }
@@ -282,7 +341,7 @@ class BrepMeshBuilder {
   static BuildEdge2Mesh(edge: Edge2, color: number, segment?: number, sub: number = 0, mesh: THREE.Line = null): THREE.Line {
     if (segment == undefined) {
       if (edge.curve instanceof Line2Data) {
-        segment = Global.isShowCoedgeDirection ? 2 : 1;
+        segment = Global.isShowCoedgeDirection ? 1 : 1;
       } else {
         let l = Brep2Builder.Length(edge.curve, edge.u, 1, 1024);
         segment = Math.ceil(MathUtils.clamp(l, 64, 1024));
@@ -292,7 +351,7 @@ class BrepMeshBuilder {
 
     let algor = CurveBuilder.Algorithm2ByData(edge.curve, sub);
     let vertices = new Array<number>;
-    BrepMeshBuilder.BuildCurveVertices(algor, edge.u, segment, vertices, false, false);
+    BrepMeshBuilder.BuildCurveVertices(algor, edge.u, segment, vertices, false, true);
 
     if (mesh) {
       let buff = mesh.geometry;
@@ -303,7 +362,7 @@ class BrepMeshBuilder {
       let buff = new THREE.BufferGeometry();
       buff.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
       const materialline = new THREE.MeshBasicMaterial({ color: color });
-      let ret = new THREE.Line(buff, materialline);
+      let ret = new THREE.LineSegments(buff, materialline);
       ret.frustumCulled = false;
       return ret;
     }

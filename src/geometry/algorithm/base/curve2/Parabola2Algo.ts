@@ -78,7 +78,7 @@ class Parabola2Algo extends Curve2Algo {
   override d(u: number, r: number = 0): Vector2 {
     const x = big(u);
 
-    const f4_ = div(big(1), mul(big(this.dat.f), 4)) as BigNumber;
+    const f4_ = div(big(1), mul(big(this.dat.f), 4)) as BigNumber;// 1/4f
     switch (r) {
       case 0:
         {
@@ -93,8 +93,8 @@ class Parabola2Algo extends Curve2Algo {
         {
           // y' = 2x/4f   
           const m = this.dat.trans.makeLinearMatrix();
-          const y = add(x, x, f4_, 2) as BigNumber;
-          const ret = new Vector2(x.toNumber(), y.toNumber());
+          const y = mul(x, f4_, 2) as BigNumber;
+          const ret = new Vector2(1, y.toNumber());
           ret.applyMatrix3(m);
           return ret;
         }
@@ -102,7 +102,7 @@ class Parabola2Algo extends Curve2Algo {
         {
           // y'' = 2/4f     
           const m = this.dat.trans.makeLinearMatrix();
-          const ret = new Vector2(u, f4_.toNumber() * 2);
+          const ret = new Vector2(1, f4_.toNumber() * 2);
           ret.applyMatrix3(m);
           return ret;
         }
