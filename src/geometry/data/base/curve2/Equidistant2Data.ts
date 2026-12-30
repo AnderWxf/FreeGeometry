@@ -69,7 +69,7 @@ class Equidistant2Data extends Curve2Data {
    * @return {Equidistant2Data} a new instance.
    */
   static Unserialize(data: any): Equidistant2Data {
-    let ret = new Equidistant2Data(Transform2.Unserialize(data.trans), unserialize(data)[0] as Curve2Data, data.d);
+    let ret = new Equidistant2Data(Transform2.Unserialize(data.trans), unserialize(data.c)[0] as Curve2Data, data.d);
     ret.uuid = data.uuid;
     return ret;
   }

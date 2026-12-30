@@ -4,6 +4,7 @@ import { Coedge2, Digraph2, Edge2, Face2, Loop2, Vertice2 } from "../brep/Brep2"
 import { Body3, Coedge3, Edge3, Face3, Loop3, Lump3, Shell3, Vertice3 } from "../brep/Brep3";
 import type { DataBase } from "../DataBase";
 import { Arc2Data } from "./curve2/Arc2Data";
+import { Equidistant2Data } from "./curve2/Equidistant2Data";
 import { Hyperbola2Data } from "./curve2/Hyperbola2Data";
 import { Line2Data } from "./curve2/Line2Data";
 import { Nurbs2Data } from "./curve2/Nurbs2Data";
@@ -53,6 +54,7 @@ export function unserialize(data: any): any[] {
     case GeomType.DATA_TYPE_CURVE2_LINE2: return [Line2Data.Unserialize(data)];
     case GeomType.DATA_TYPE_CURVE2_NURBS2: return [Nurbs2Data.Unserialize(data)];
     case GeomType.DATA_TYPE_CURVE2_PARABOLA2: return [Parabola2Data.Unserialize(data)];
+    case GeomType.DATA_TYPE_CURVE2_EQUIDISTANT2: return [Equidistant2Data.Unserialize(data)];
 
     case GeomType.DATA_TYPE_CURVE3_ARC3: return [Arc3Data.Unserialize(data)];
     case GeomType.DATA_TYPE_CURVE3_HYPERBOLA3: return [Hyperbola3Data.Unserialize(data)];
@@ -112,6 +114,7 @@ export function unserialize(data: any): any[] {
     case GeomType[GeomType.DATA_TYPE_CURVE2_LINE2]: return [Line2Data.Unserialize(data)];
     case GeomType[GeomType.DATA_TYPE_CURVE2_NURBS2]: return [Nurbs2Data.Unserialize(data)];
     case GeomType[GeomType.DATA_TYPE_CURVE2_PARABOLA2]: return [Parabola2Data.Unserialize(data)];
+    case GeomType[GeomType.DATA_TYPE_CURVE2_EQUIDISTANT2]: return [Equidistant2Data.Unserialize(data)];
 
     case GeomType[GeomType.DATA_TYPE_CURVE3_ARC3]: return [Arc3Data.Unserialize(data)];
     case GeomType[GeomType.DATA_TYPE_CURVE3_HYPERBOLA3]: return [Hyperbola3Data.Unserialize(data)];

@@ -357,8 +357,8 @@ class Hyperbola2Algo extends Curve2Algo {
     const a = big(this.dat.radius.x);
     const b = big(this.dat.radius.y);
 
-    const secu = MATHJS.sec(u);
-    const tanu = MATHJS.tan(u);
+    const secu = big(MATHJS.sec(u));
+    const tanu = big(MATHJS.tan(u));
     switch (r) {
       case 0:
         {

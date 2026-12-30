@@ -130,6 +130,10 @@ class Edge2Algo {
   t(u: number): Vector2 {
     return this._e.isPositive() ? this._algo.t(u) : this._algo.t(u).negate();
   }
+  n(u: number): Vector2 {
+    let t = this.t(u);
+    return new Vector2(-t.y, t.x);
+  }
   d(u: number): Vector2 {
     return this._e.isPositive() ? this._algo.d(u) : this._algo.d(u).negate();
   }
