@@ -60,8 +60,8 @@ class EdgeCuttingCom extends Command {
     for (let i = 0; i < selects.length; i++) {
       let geo = selects[i];
       let userData = geo.userData as UserData;
-      if (userData.type < GeomType.DRAW_CURVE2_RC) {
-        if (userData.type == GeomType.DRAW_CURVE2_PO || userData.type == GeomType.DRAW_CURVE2_RC) {
+      if (userData.type < GeomType.DRAW_SURFACE_CI) {
+        if (geo.userData.original instanceof Array) {
           let original = userData.original as Array<Edge2>;
           if (this.src.length == 0) {
             this.src.push(...original);

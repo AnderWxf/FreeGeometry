@@ -9,6 +9,8 @@ export const PI_2 = Math.PI / 2;
 export const PI_3 = Math.PI / 3;
 export const PI_4 = Math.PI / 4;
 export const PI_6 = Math.PI / 6;
+export const MIN_NUMBER = -10000000;
+export const MAX_NUMBER = 10000000;
 
 const DEG2RAD = Math.PI / 180;
 const RAD2DEG = 180 / Math.PI;

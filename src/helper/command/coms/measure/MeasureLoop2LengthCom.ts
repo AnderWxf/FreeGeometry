@@ -76,7 +76,7 @@ class MeasureLoop2LengthCom extends ComCreate {
       for (let i = 0; i < act_pick_objs.results.length; i++) {
         let geo = act_pick_objs.results[i];
         if (geo.userData.type < GeomType.DRAW_SURFACE_CI) {
-          if (geo.userData.type == GeomType.DRAW_CURVE2_PO || geo.userData.type == GeomType.DRAW_CURVE2_RC) {
+          if (geo.userData.original instanceof Array) {
             let original = geo.userData.original as Array<Edge2>;
             this.edges.push(...original);
           } else {

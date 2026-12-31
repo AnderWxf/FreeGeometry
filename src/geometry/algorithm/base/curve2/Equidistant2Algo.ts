@@ -102,8 +102,12 @@ class Equidistant2Algo extends Curve2Algo {
   g(point: Vector2): number {
     let v = point.clone();
     v.applyMatrix3(this.dat.trans.makeLocalMatrix().invert());
-    let cg = this._cAlgo.g(v);
-    return cg - this._dat.d;
+    let u = this._cAlgo.u(v);
+    let p = this._cAlgo.p(u);
+    let n = this._cAlgo.n(u);
+    v.sub(p);
+    let d = v.dot(n);
+    return d - this._dat.d;
   }
 
   /**

@@ -27,6 +27,7 @@ import { Hyperbola3Data } from "../../data/base/curve3/Hyperbola3Data";
 import { Hyperbola3Algo } from "../base/curve3/Hyperbola3Algo";
 import { Equidistant2Data } from "../../data/base/curve2/Equidistant2Data";
 import { Equidistant2Algo } from "../base/curve2/Equidistant2Algo";
+import { MAX_NUMBER, MIN_NUMBER, PI2 } from "../../../math/MathUtils";
 // import { Hyperbola2AlgoAb } from "../base/curve2/Hyperbola2AlgoAb";
 
 /**
@@ -296,6 +297,39 @@ class CurveBuilder {
     }
     else if (dat instanceof Nurbs3Data) {
       return new Nurbs3Algo(dat);
+    }
+    debugger;
+    return null;
+  }
+
+  static GetURange2ByData(dat: Curve2Data): Vector2 {
+    if (dat instanceof Arc2Data) {
+      return new Vector2(0, PI2);
+    }
+    else if (dat instanceof Line2Data) {
+      return new Vector2(MIN_NUMBER, MAX_NUMBER);
+    }
+    else if (dat instanceof Nurbs2Data) {
+      let min = MAX_NUMBER;
+      let max = MIN_NUMBER;
+      for (let i = 0; i < dat.knots.length; i++) {
+        if (dat.knots[i] < min) {
+          min = dat.knots[i];
+        }
+        if (dat.knots[i] > max) {
+          max = dat.knots[i];
+        }
+      }
+      return new Vector2(min, max);
+    }
+    else if (dat instanceof Hyperbola2Data) {
+      return new Vector2(0, PI2);
+    }
+    else if (dat instanceof Parabola2Data) {
+      return new Vector2(MIN_NUMBER, MAX_NUMBER);
+    }
+    else if (dat instanceof Equidistant2Data) {
+      return CurveBuilder.GetURange2ByData(dat.c);
     }
     debugger;
     return null;

@@ -1076,11 +1076,13 @@ class Curve2Inter {
    * @param {number} [u0] - The min u number of frist curve.
    * @param {number} [u1] - The max u number of frist curve.
    */
-  public static CurveXCurve(c0: Curve2Data, c1: Curve2Data, segment: number, tol0: number, tol1: number, n: number = -1, u0: number = 0, u1: number = 1): Array<InterOfCurve2> {
+  public static CurveXCurve(c0: Curve2Data, c1: Curve2Data, segment: number, tol0: number, tol1: number, n: number = -1): Array<InterOfCurve2> {
     let algor0 = CurveBuilder.Algorithm2ByData(c0);
     let algor1 = CurveBuilder.Algorithm2ByData(c1);
     let ret = new Array<InterOfCurve2>();
     let ps = new Array<ValueOfBinary>();
+    let ur = CurveBuilder.GetURange2ByData(c0);
+    let u0: number = ur.x, u1: number = ur.y;
 
     // 计算初始的g值
     for (let i = 0; i <= segment; i++) {
@@ -1282,7 +1284,7 @@ class Curve2Inter {
         inters.push(...Curve2Inter.SwapU(Curve2Inter.CurveXCurve(c1, c0, segment, tol0, tol1)));
       }
     }
-    else if (c0 instanceof Equidistant2Data) { 
+    else if (c0 instanceof Equidistant2Data) {
       let segment = Math.ceil(MathUtils.clamp(Brep2Builder.Length(c0, new Vector2(0, 1), 1, 512), 64, 512));
       inters.push(...Curve2Inter.CurveXCurve(c0, c1, segment, tol0, tol1));
     }
